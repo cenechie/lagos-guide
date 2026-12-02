@@ -67,6 +67,7 @@ section+section{margin-top:40px}
 .addr{font-size:15px;display:flex;gap:6px}
 .addr svg{flex:none;margin-top:3px}
 .note{color:var(--mute);font-size:15px;margin:0}
+.ig{color:var(--ink);font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .cred{color:var(--mute);font-size:13px;margin:0}
 .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent}
@@ -123,8 +124,8 @@ footer{padding-block:20px;color:var(--mute);font-size:13px}
 {
 const C='CC BY-SA 4.0';
 const P={silverbird:['Omoeko Media',C],'silverbird-cinema':['Yufifalato722',C],'eko-hotel':['Yemi festus',C],'eko-convention':['Gbagadastudios',C],landmark:['Kwadoskii',C],tarkwa:['Liesel81',C],elegushi:['S.aderogba',C],suya:['T. Obi','CC BY 2.0'],nike:['Jeremy Weate','CC BY 2.0'],lcc:['Ashinze',C],freedom:['ReoMartins',C],theatre:['Imaginepascal',C],bridge:['Olasunkanmiariyo',C],tbs:['Isaacayodele32',C],shrine:['Comradeayobami',C],terra:['Anjie o',C],palms:['Tbite','CC BY-SA 3.0'],federal:['Godmyhelper',C],badagry:['Linason Blessing',C],ilubirin:['Oludeleadewalephotography',C],cowries:['Omoeko Media',C]};
-const SUB={bars:'Clubs get going after midnight and stay busy until dawn in December. Many have dress codes and VIP table minimums.',food:'From fine dining to bukas, the local canteens where a full Nigerian meal costs about ₦3,000 to ₦5,000.'};
-const CATS=[['all','All'],['events','Events'],['food','Restaurants'],['bars','Bars & nightlife'],['cinema','Cinemas'],['beach','Beaches'],['sights','Sights & culture'],['shop','Shopping'],['saved','Saved']];
+const SUB={cafe:'Brunch, coffee, matcha and bubble tea. Addresses from @seeelagos on Instagram.',bars:'Clubs get going after midnight and stay busy until dawn in December. Many have dress codes and VIP table minimums.',food:'From fine dining to bukas, the local canteens where a full Nigerian meal costs about ₦3,000 to ₦5,000.'};
+const CATS=[['all','All'],['events','Events'],['food','Restaurants'],['cafe','Cafés'],['bars','Bars & nightlife'],['cinema','Cinemas'],['beach','Beaches'],['sights','Sights & culture'],['shop','Shopping'],['saved','Saved']];
 const DDV='Detty December Village, Ilubirin, Lagos Island';
 const E=[
  {id:'e1',n:'Oriade: The Residency, Davido',s:'2026-12-17',e:'2026-12-19',v:'Wole Soyinka Centre (National Theatre)',a:'Iganmu, Surulere',ar:'Surulere',img:'theatre',d:'Three nights of Davido at the newly restored National Theatre.'},
@@ -156,6 +157,16 @@ const L=[
  {id:'p32',c:'food',n:'Amala Shitta',a:'26 Rabiatu Thomson Cres, Shitta, Surulere',ar:'Surulere',d:'Legendary buka: soft amala with ewedu, gbegiri, stew and assorted meat.'},
  {id:'p33',c:'food',n:'Yakoyo',a:'107 Ogunlana Dr, Surulere',ar:'Surulere',d:'Local favourite for amala and egusi soup. There is a second branch on Bank Olemoh St.'},
  {id:'p34',c:'food',n:'White House',a:'9 Chapel St, Sabo, Yaba',ar:'Yaba',d:'Busy Yaba buka with big portions and soft goat meat.'},
+ {id:'c1',c:'cafe',n:'Sainte Café & Bistro',a:'1a Chesachi Hani Okoroafor Close, Lekki Phase 1',ar:'Lekki',ig:'sainte_cafe_bistro',d:'Fashion-themed café with a cosy, intimate feel. Good for brunch dates and catching up with friends.'},
+ {id:'c2',c:'cafe',n:'Mamatcha',a:'30 Fola Osibo Rd, Lekki Phase 1',ar:'Lekki',ig:'mamatcha.cafe',d:'Matcha café on a quiet residential street near the Lekki Phase 1 gate.'},
+ {id:'c3',c:'cafe',n:'Brun',a:'9 Sasegbon St, GRA Ikeja',ar:'Ikeja',ig:'brun.lagos',d:'Newer Mainland café with a high-end brunch feel.'},
+ {id:'c4',c:'cafe',n:'Upside Cafe',a:'Ikate Elegushi, Lekki (Plus Code CFRW+6W5)',ar:'Lekki',ig:'upsidebymopheth',d:'Cosy boutique café known for its breakfasts.'},
+ {id:'c5',c:'cafe',n:'Honey and Milk',a:'Macpherson Ave, Ikoyi',ar:'Ikoyi',ig:'honeyandmilklagos',d:'Café on Macpherson Avenue in Ikoyi.'},
+ {id:'c6',c:'cafe',n:'Purple Jasmine Cafe',a:'97 Awolowo Rd, Ikoyi',ar:'Ikoyi',ig:'purplejasminecafe',d:'Pretty café with a full menu, good for breakfast. Open 8:30 am to 10 pm daily.'},
+ {id:'c7',c:'cafe',n:'Eric Kayser',a:'Inside the Adidas flagship store, Admiralty Way, Lekki Phase 1',ar:'Lekki',ig:'maisonkayser_ng',d:'French bakery and café by the water. There is also a branch at 864A Bishop Aboyade Cole St, Victoria Island.'},
+ {id:'c8',c:'cafe',n:'Ambrosial Cafe',a:'Plot 31A Admiralty Way, Lekki Phase 1',ar:'Lekki',ig:'ambrosialcafeng',d:'New café in Lekki Phase 1.'},
+ {id:'c9',c:'cafe',n:'Heaven and Eve Cafe',a:'2b Doyin Omololu St, off Demurin St, Alapere, Ketu',ar:'Ketu',ig:'heavenandevecoffeecafe',d:'Coffee café on the Mainland, handy if you are staying around Ketu or Ojota.'},
+ {id:'c10',c:'cafe',n:'Thompson 23',a:'23 Thompson Ave, opposite the British Council, Ikoyi',ar:'Ikoyi',ig:'thompson23_taiwan_bubble_tea',d:'Viral Taiwanese bubble tea spot with very affordable prices.'},
  {id:'p7',c:'bars',n:'New Afrika Shrine',a:'1 NERDC Rd, Agidingbi, Ikeja',ar:'Ikeja',img:'shrine',d:'Fela\'s legendary music venue. Afrobeat live shows run late on weekends.'},
  {id:'p8',c:'bars',n:'Sky Restaurant & Lounge',a:'Eko Hotel & Suites, Adetokunbo Ademola St, Victoria Island',ar:'Victoria Island',img:'eko-hotel',cap:'Photo shows Eko Hotel. Sky is on the top floor.',d:'Cocktails with a view over the Atlantic and Victoria Island.'},
  {id:'p9',c:'bars',n:'Quilox',a:'873 Ozumba Mbadiwe Ave, Victoria Island',ar:'Victoria Island',d:'One of the best-known clubs in Lagos. Gets very busy after midnight in December.'},
@@ -208,7 +219,7 @@ function card(x){
  return '<article class="card'+(past?' past':'')+'"><div class="ph">'+ph+(ev?'<div class="date"><b>'+ds.getDate()+'</b>'+M[ds.getMonth()]+'</div>':'')+'<span class="tag">'+esc(catName(x.c))+'</span></div>'+
  '<div class="body"><h3>'+esc(x.n)+'</h3>'+(ev?'<div class="when">'+esc(when(x))+'</div>':'')+
  '<div class="addr">'+pin+'<span>'+(x.v&&x.v!==x.a?'<b>'+esc(x.v)+'</b>, ':'')+esc(x.a)+'</span></div>'+
- '<p class="note">'+esc(x.d)+'</p>'+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':'')+
+ '<p class="note">'+esc(x.d)+'</p>'+(x.ig?'<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(x.ig)+'/" target="_blank" rel="noopener">@'+esc(x.ig)+' on Instagram</a>':'')+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':'')+
  '<div class="acts"><a class="btn go" href="'+map+'" target="_blank" rel="noopener">'+pin+'Directions</a><button class="btn sv" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(x.n)+'">'+(on?'♥ Saved':'♡ Save')+'</button></div></div></article>'}
 function render(){
  const q=$('#q').value.trim().toLowerCase(),ar=$('#area').value;
@@ -218,7 +229,7 @@ function render(){
  const evs=E.filter(ok).sort((a,b)=>a.s.localeCompare(b.s));
  if(cat==='saved'){const l=ALL.filter(x=>saved.includes(x.id)&&ok(x));sec('Your saved list',l.length?'Kept on this device only.':'Tap ♡ Save on any card to build your plan.',l)}
  else if(cat==='all'){sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
-  CATS.slice(2,8).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
+  CATS.slice(2,9).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
  else if(cat==='events')sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
  else{const t=catName(cat);sec(t,SUB[cat]||'',L.filter(x=>x.c===cat&&ok(x)))}
  $('#out').innerHTML=h.replace(/<p class="sub"><\/p>/g,'');
