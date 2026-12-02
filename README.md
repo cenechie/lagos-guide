@@ -4,7 +4,7 @@ A one-page guide for visitors to Lagos over the December season. It covers conce
 
 Live site (either link works):
 
-- GitHub Pages: https://cenechie.github.io/Detty-December/
+- GitHub Pages: https://cenechie.github.io/Lagos-Guide/
 - Railway: https://detty-december.up.railway.app
 
 The Railway site mirrors the GitHub Pages site, so a change pushed to this repo shows on both links within a few minutes.
