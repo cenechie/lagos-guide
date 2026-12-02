@@ -68,4 +68,4 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 
 The photos were resized to 720px for this site. The resized copies are shared under the same licences as the originals.
 
-`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas), `boho.jpg` (Boho Lagos) and `sailors.jpg` (Sailors Lounge, photo by @seeelagos on Instagram, credited on its card) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
+`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas), `boho.jpg` (Boho Lagos) and `sailors-deck.jpg` (Sailors Lounge) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
