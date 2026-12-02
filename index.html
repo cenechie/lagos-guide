@@ -255,9 +255,11 @@ function card(x){
  '<p class="note">'+esc(x.d)+'</p>'+(x.ig?'<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(x.ig)+'/" target="_blank" rel="noopener">@'+esc(x.ig)+' on Instagram</a>':'')+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':(x.by?'<p class="cred">Photo: '+esc(x.by)+'</p>':''))+
  '<div class="acts"><a class="btn go" href="'+map+'" target="_blank" rel="noopener">'+pin+'Directions</a><button class="btn sv" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(x.n)+'">'+(on?'♥ Saved':'♡ Save')+'</button></div></div></article>'}
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’'`‘]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const near=(w,t)=>{if(w.length<4)return false;const k=w.length>=7?2:1;return t.split(' ').some(x=>lev(w,x)<=k||(x.length>w.length&&lev(w,x.slice(0,w.length))<=k))};
 function render(){
  const q=$('#q').value,ar=$('#area').value,words=norm(q).split(' ').filter(Boolean);
- const ok=x=>(!ar||x.ar===ar)&&(!words.length||(t=>words.every(w=>t.includes(w)))(norm([x.n,x.a,x.v,x.d,x.ar,x.ig,catName(x.c)].join(' '))));
+ const ok=x=>(!ar||x.ar===ar)&&(!words.length||(t=>words.every(w=>t.includes(w)||near(w,t)))(norm([x.n,x.a,x.v,x.d,x.ar,x.ig,catName(x.c)].join(' '))));
  let h='';
  const sec=(t,s,list)=>{h+='<section><h2>'+t+'</h2><p class="sub">'+s+'</p>'+(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'<div class="empty">Nothing matches. Try another area or clear the search.</div>')+'</section>'};
  const evs=E.filter(ok).sort((a,b)=>a.s.localeCompare(b.s));
