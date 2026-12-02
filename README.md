@@ -47,7 +47,6 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 |---|---|---|
 | badagry.jpg | Linason Blessing | CC BY-SA 4.0 |
 | bridge.jpg | Olasunkanmiariyo | CC BY-SA 4.0 |
-| cowries.jpg | Omoeko Media | CC BY-SA 4.0 |
 | eko-convention.jpg | Gbagadastudios | CC BY-SA 4.0 |
 | eko-hotel.jpg | Yemi festus | CC BY-SA 4.0 |
 | elegushi.jpg | S.aderogba | CC BY-SA 4.0 |
@@ -68,3 +67,5 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 | theatre.jpg | Imaginepascal | CC BY-SA 4.0 |
 
 The photos were resized to 720px for this site. The resized copies are shared under the same licences as the originals.
+
+`w-bar.jpg` (W Bar Lounge) was supplied by the site owner and is not from Wikimedia Commons, so the Commons licences above do not cover it.

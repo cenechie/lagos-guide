@@ -173,7 +173,7 @@ const L=[
  {id:'p10',c:'bars',n:'Hard Rock Cafe Lagos',a:'Landmark Beach, Water Corporation Rd, Oniru',ar:'Oniru',img:'landmark',cap:'Photo shows Landmark Beach, where the cafe sits.',d:'Bar and grill on the beach, with live music some nights.'},
  {id:'p35',c:'bars',n:'Vaniti Lagos',a:'17 Adeola Odeku St, Victoria Island',ar:'Victoria Island',d:'Upscale nightclub with VIP tables and big-name DJs.'},
  {id:'p36',c:'bars',n:'Sirocco Bar & Lounge',a:'234B Adeola Odeku St, Victoria Island',ar:'Victoria Island',d:'Rooftop lounge on top of the old Escape Club building.'},
- {id:'p37',c:'bars',n:'W Bar Lounge',a:'Five Cowries Terminal, LASWA Yard, Falomo, Ikoyi',ar:'Ikoyi',img:'cowries',cap:'Photo shows Five Cowries Terminal, where the bar is.',d:'Waterside bar at the ferry terminal. Opens daily from 6 pm until late.'},
+ {id:'p37',c:'bars',n:'W Bar Lounge',a:'Five Cowries Terminal, LASWA Yard, Falomo, Ikoyi',ar:'Ikoyi',img:'w-bar',d:'Waterside bar at the ferry terminal. Opens daily from 6 pm until late.'},
  {id:'p38',c:'bars',n:'Club 57',a:'Awolowo Rd, Ikoyi',ar:'Ikoyi',d:'Lounge and club on Awolowo Road, Ikoyi’s main street.'},
  {id:'p39',c:'bars',n:'The Wheatbaker bar',a:'The Wheatbaker hotel, 4 Onitolo (Lugard) Rd, Ikoyi',ar:'Ikoyi',d:'Quiet, upscale cocktail bar with live jazz some nights.'},
  {id:'p40',c:'bars',n:'Bay Lounge',a:'Admiralty Rd, Lekki Phase 1',ar:'Lekki',d:'Lagoon-view lounge with DJs every night and live bands at weekends.'},
@@ -213,7 +213,7 @@ function card(x){
  const ev=x.c==='events',p=x.img&&P[x.img],on=saved.includes(x.id);
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((x.v?x.v+', ':x.n+', ')+x.a+', Lagos');
  const ini=x.n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
- const ph=p?'<img src="img/'+x.img+'.jpg" alt="'+esc(x.cap||'Photo of '+(x.v||x.n))+'" loading="lazy">':'<div class="noph"><div><b>'+esc(ini)+'</b><small>No free photo yet.<br>Tap Directions to see photos on Google Maps.</small></div></div>';
+ const ph=x.img?'<img src="img/'+x.img+'.jpg" alt="'+esc(x.cap||'Photo of '+(x.v||x.n))+'" loading="lazy">':'<div class="noph"><div><b>'+esc(ini)+'</b><small>No free photo yet.<br>Tap Directions to see photos on Google Maps.</small></div></div>';
  const ds=ev?D(x.s):null;
  const past=ev&&D(x.e||x.s)<today;
  return '<article class="card'+(past?' past':'')+'"><div class="ph">'+ph+(ev?'<div class="date"><b>'+ds.getDate()+'</b>'+M[ds.getMonth()]+'</div>':'')+'<span class="tag">'+esc(catName(x.c))+'</span></div>'+
