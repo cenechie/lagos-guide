@@ -254,13 +254,19 @@ function card(x){
  '<div class="addr">'+pin+'<span>'+(x.v&&x.v!==x.a?'<b>'+esc(x.v)+'</b>, ':'')+esc(x.a)+'</span></div>'+
  '<p class="note">'+esc(x.d)+'</p>'+(x.ig?'<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(x.ig)+'/" target="_blank" rel="noopener">@'+esc(x.ig)+' on Instagram</a>':'')+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':(x.by?'<p class="cred">Photo: '+esc(x.by)+'</p>':''))+
  '<div class="acts"><a class="btn go" href="'+map+'" target="_blank" rel="noopener">'+pin+'Directions</a><button class="btn sv" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(x.n)+'">'+(on?'♥ Saved':'♡ Save')+'</button></div></div></article>'}
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’'`‘]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 function render(){
- const q=$('#q').value.trim().toLowerCase(),ar=$('#area').value;
- const ok=x=>(!ar||x.ar===ar)&&(!q||[x.n,x.a,x.v,x.d,x.ar].join(' ').toLowerCase().includes(q));
+ const q=$('#q').value,ar=$('#area').value,words=norm(q).split(' ').filter(Boolean);
+ const ok=x=>(!ar||x.ar===ar)&&(!words.length||(t=>words.every(w=>t.includes(w)))(norm([x.n,x.a,x.v,x.d,x.ar,x.ig,catName(x.c)].join(' '))));
  let h='';
  const sec=(t,s,list)=>{h+='<section><h2>'+t+'</h2><p class="sub">'+s+'</p>'+(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'<div class="empty">Nothing matches. Try another area or clear the search.</div>')+'</section>'};
  const evs=E.filter(ok).sort((a,b)=>a.s.localeCompare(b.s));
- if(cat==='saved'){const l=ALL.filter(x=>saved.includes(x.id)&&ok(x));sec('Your saved list',l.length?'Kept on this device only.':'Tap ♡ Save on any card to build your plan.',l)}
+ if(words.length&&cat!=='saved'){const n=evs.length+L.filter(ok).length;
+  h+='<p class="sub" role="status">'+(n?n+(n===1?' match':' matches')+' for “'+esc(q.trim())+'” across all categories.':'')+'</p>';
+  if(evs.length)sec('Events','',evs);
+  CATS.slice(2,9).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,'',l)});
+  if(!n)sec('No matches','',[])}
+ else if(cat==='saved'){const l=ALL.filter(x=>saved.includes(x.id)&&ok(x));sec('Your saved list',l.length?'Kept on this device only.':'Tap ♡ Save on any card to build your plan.',l)}
  else if(cat==='all'){sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
   CATS.slice(2,9).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
  else if(cat==='events')sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
