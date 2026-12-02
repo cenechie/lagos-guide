@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Detty December Lagos: concerts, restaurants, bars, cinemas and beaches for visitors, with addresses, photos and directions.">
+<title>Detty December Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* VOICE occasion, but a working guide: festive top, clear cards below
+   IDEA a Lagos danfo bus: yellow body, black stripes, route board shouting the stops (the categories)
+   PICTURE a night strip of Lagos: skyline, Lekki-Ikoyi bridge, fireworks, a danfo rolling across
+   COLOUR danfo yellow ground for the header, ink black, Naija green for directions, festive red for dates
+   TYPE Archivo Black display + Archivo text
+   LAYOUT laptop: title band, picture strip ~30%, sticky route board, card grid; phone: same order, one column */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#111216);--card:light-dark(#ffffff,#1b1c22);--ink:light-dark(#141414,#f4f1e8);--mute:light-dark(#5b5a55,#aaa79d);--line:light-dark(#e7e2d2,#2c2d35);--yel:#ffc400;--blk:#141414;--grn:light-dark(#007a49,#3ccf8e);--red:light-dark(#d1122f,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--yel);color:var(--blk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1{font:400 clamp(36px,6vw,58px)/1.02 "Archivo Black",Impact,sans-serif;letter-spacing:-.02em;margin:0}
+.lede{margin:10px 0 0;max-width:56ch;font-size:17px}
+.stats{display:flex;gap:26px}
+.stats b{display:block;font:400 34px/1 "Archivo Black",sans-serif}
+.stats span{font-size:14px}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,var(--blk) 0 46px,var(--yel) 46px 58px)}
+.scene{position:relative;height:clamp(150px,24vw,250px);background:#0b1030}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.board{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--blk);color:#fff;padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blk);z-index:6}
+.stops{display:flex;flex-wrap:wrap;gap:8px}
+.stop{font:700 15px/1 Archivo,sans-serif;border:2px solid var(--yel);background:transparent;color:var(--yel);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.stop:hover{background:#2a2a2a}
+.stop[aria-pressed=true]{background:var(--yel);color:var(--blk)}
+.stop:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools input,.tools select{font:16px Archivo,sans-serif;height:44px;border-radius:10px;border:2px solid #444;background:#222;color:#fff;padding:0 12px}
+.tools input{flex:1 1 220px}
+main{padding-block:28px 40px}
+h2{font:400 clamp(24px,3vw,32px)/1.1 "Archivo Black",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+section+section{margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;background:#222}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.noph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--blk);background:repeating-linear-gradient(135deg,var(--yel) 0 22px,#ffd54a 22px 44px)}
+.noph b{font:400 40px/1 "Archivo Black",sans-serif;display:block}
+.noph small{font-size:13px;font-weight:600}
+.date{position:absolute;left:12px;top:12px;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;text-align:center;line-height:1.1;font-weight:700}
+.date b{display:block;font:400 24px/1 "Archivo Black",sans-serif}
+.tag{position:absolute;right:10px;top:10px;background:var(--blk);color:var(--yel);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:19px;line-height:1.2}
+.when{color:var(--red);font-weight:700;font-size:15px}
+.addr{font-size:15px;display:flex;gap:6px}
+.addr svg{flex:none;margin-top:3px}
+.note{color:var(--mute);font-size:15px;margin:0}
+.cred{color:var(--mute);font-size:13px;margin:0}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.go{background:var(--grn);color:#fff;flex:1}
+:root:not([data-theme=light]) .go{color:light-dark(#fff,#08140e)}
+.sv{background:transparent;border-color:var(--line);color:var(--ink)}
+.sv[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.past{opacity:.55}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.tips{background:var(--blk);color:#f4f1e8;padding-block:36px}
+.tips h2{color:var(--yel)}
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px;margin-top:14px}
+.tipgrid b{color:var(--yel);display:block}
+.tipgrid p{margin:4px 0 0;font-size:15px}
+footer{padding-block:20px;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.fw{animation:pop 3.2s ease-out infinite}.bus{animation:drive 14s linear infinite}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1}70%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+@keyframes drive{from{transform:translateX(-260px)}to{transform:translateX(1460px)}}
+</style>
+
+</head>
+<body>
+<header class="pad"><div class="wrap top">
+  <div><h1>Detty December<br>Lagos guide</h1>
+  <p class="lede">Concerts, food, bars, cinemas and beaches for visitors this Christmas. Every place has its address, a photo to spot it, and one tap to directions.</p></div>
+  <div class="stats"><div><b id="nEv">0</b><span>event nights</span></div><div><b id="nPl">0</b><span>places</span></div><div><b id="nSv">0</b><span>saved</span></div></div>
+</div></header>
+<div class="stripe"></div>
+<div class="scene" aria-hidden="true"><svg id="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice"></svg></div>
+
+<nav class="board pad" aria-label="Categories"><div class="wrap">
+  <div class="stops" id="stops"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a name, artist or street" aria-label="Search">
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+  </div>
+</div></nav>
+
+<main class="pad"><div class="wrap" id="out"></div></main>
+
+<section class="tips pad"><div class="wrap">
+  <h2>Before you head out</h2>
+  <div class="tipgrid">
+    <div><b>Traffic is the main event</b><p>December evenings jam the bridges and Lekki–Epe Expressway. Leave an hour or more for VI to Lekki or the Mainland.</p></div>
+    <div><b>Getting around</b><p>Uber and Bolt both work across Lagos. Share your trip and confirm the plate before you get in.</p></div>
+    <div><b>Concert tickets</b><p>Buy from the organiser's official page only. Resold tickets at the gate are a common scam.</p></div>
+    <div><b>Beach by boat</b><p>Tarkwa Bay is reached by boat. Wear the life jacket and settle the return time before leaving.</p></div>
+  </div>
+</div></section>
+
+<footer class="pad"><div class="wrap">Event dates are from the Lagos State December 2026 calendar (Nairametrics, 28 Nov), Vanguard, Pulse and organiser pages. Sources disagree on some Flytime dates, so check with organisers before booking. Opening hours change in December, so check before you go. Photos are from Wikimedia Commons, credited on each card. Some photos show the building or area a venue is in.</div></footer>
+
+<script>
+{
+const C='CC BY-SA 4.0';
+const P={silverbird:['Omoeko Media',C],'silverbird-cinema':['Yufifalato722',C],'eko-hotel':['Yemi festus',C],'eko-convention':['Gbagadastudios',C],landmark:['Kwadoskii',C],tarkwa:['Liesel81',C],elegushi:['S.aderogba',C],suya:['T. Obi','CC BY 2.0'],nike:['Jeremy Weate','CC BY 2.0'],lcc:['Ashinze',C],freedom:['ReoMartins',C],theatre:['Imaginepascal',C],bridge:['Olasunkanmiariyo',C],tbs:['Isaacayodele32',C],shrine:['Comradeayobami',C],terra:['Anjie o',C],palms:['Tbite','CC BY-SA 3.0'],federal:['Godmyhelper',C],badagry:['Linason Blessing',C],ilubirin:['Oludeleadewalephotography',C],cowries:['Omoeko Media',C]};
+const SUB={bars:'Clubs get going after midnight and stay busy until dawn in December. Many have dress codes and VIP table minimums.',food:'From fine dining to bukas, the local canteens where a full Nigerian meal costs about ₦3,000 to ₦5,000.'};
+const CATS=[['all','All'],['events','Events'],['food','Restaurants'],['bars','Bars & nightlife'],['cinema','Cinemas'],['beach','Beaches'],['sights','Sights & culture'],['shop','Shopping'],['saved','Saved']];
+const DDV='Detty December Village, Ilubirin, Lagos Island';
+const E=[
+ {id:'e1',n:'Oriade: The Residency, Davido',s:'2026-12-17',e:'2026-12-19',v:'Wole Soyinka Centre (National Theatre)',a:'Iganmu, Surulere',ar:'Surulere',img:'theatre',d:'Three nights of Davido at the newly restored National Theatre.'},
+ {id:'e2',n:'Detty December Fest: Wizkid opening night',s:'2026-12-18',v:'Detty December Village',a:'Ilubirin, Lagos Island',ar:'Lagos Island',img:'ilubirin',d:'Wizkid opens the 13-day festival village.'},
+ {id:'e3',n:'Flytime Fest',s:'2026-12-20',e:'2026-12-25',v:'Eko Convention Centre',a:'Eko Hotel, Adetokunbo Ademola St, Victoria Island',ar:'Victoria Island',img:'eko-convention',d:'Lagos\'s longest-running December concert series. Latto is billed for 22 Dec, with more acts still to be announced. Sources disagree on dates, so check before booking.'},
+ {id:'e4',n:'Detty December Fest: Lauryn Hill, YG Marley & Wyclef Jean',s:'2026-12-21',v:'Detty December Village',a:'Ilubirin, Lagos Island',ar:'Lagos Island',img:'ilubirin',d:'The night with the most international acts in the festival.'},
+ {id:'e5',n:'Elite Fest 2026',s:'2026-12-21',v:'Federal Palace Hotel',a:'6–8 Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',img:'federal',d:'Concert night at the Federal Palace Hotel, on the waterfront in Victoria Island.'},
+ {id:'e6',n:'Detty December Fest: Christmas Eve, Christmas Day & Boxing Day',s:'2026-12-24',e:'2026-12-26',v:'Detty December Village',a:'Ilubirin, Lagos Island',ar:'Lagos Island',img:'ilubirin',d:'Holiday shows across the village stages. The organiser is still announcing line-ups.'},
+ {id:'e7',n:'Detty December Fest: Summer Walker & Fridayy',s:'2026-12-27',v:'Detty December Village',a:'Ilubirin, Lagos Island',ar:'Lagos Island',img:'ilubirin',d:'R&B night at the village.'},
+ {id:'e8',n:'Detty December Fest: Young Thug',s:'2026-12-28',v:'Detty December Village',a:'Ilubirin, Lagos Island',ar:'Lagos Island',img:'ilubirin',d:'Young Thug\'s headline show. The festival closes on 30 Dec.'},
+ {id:'e9',n:'Greater Lagos Countdown',s:'2026-12-31',v:'Tafawa Balewa Square',a:'Onikan, Lagos Island',ar:'Lagos Island',img:'tbs',d:'The state\'s official New Year\'s Eve countdown, with concerts and fireworks at midnight.'},
+ {id:'e10',n:'Ajido Moohengoh Campfire Festival',s:'2026-12-31',v:'Ajido, Badagry',a:'Ajido, Badagry',ar:'Badagry',img:'badagry',d:'A campfire on the beach to see in the New Year, about 2 hours west of the city.'}
+];
+const L=[
+ {id:'p1',c:'food',n:'Terra Kulture',a:'1376 Tiamiyu Savage St, Victoria Island',ar:'Victoria Island',img:'terra',d:'Nigerian dishes, a bookshop, art gallery and theatre in one building. Good for a first taste of Lagos.'},
+ {id:'p2',c:'food',n:'Nok by Alara',a:'12A Akin Olugbade St, Victoria Island',ar:'Victoria Island',d:'Modern West African food in the garden of the Alara concept store.'},
+ {id:'p3',c:'food',n:'Yellow Chilli',a:'27 Oju Olobun Close, Victoria Island',ar:'Victoria Island',d:'Classic Nigerian menu: pepper soup, jollof, ofada and seafood.'},
+ {id:'p4',c:'food',n:'RSVP Lagos',a:'4 Ologun Agbaje St, Victoria Island',ar:'Victoria Island',d:'Rooftop dining and cocktails. Busy before concerts, so book ahead.'},
+ {id:'p5',c:'food',n:'Shiro Lagos',a:'Block XVI 3 & 4, Oniru Estate, Victoria Island',ar:'Oniru',d:'Pan-Asian restaurant and bar a short walk from Landmark Beach.'},
+ {id:'p6',c:'food',n:'Suya stands at Elegushi Beach',a:'Elegushi Beach Rd, Ikate, Lekki Phase 1',ar:'Lekki',img:'suya',d:'Spiced grilled beef straight off the fire. Try it with onions and yaji pepper.'},
+ {id:'p24',c:'food',n:'Cactus Restaurant',a:'4 Ozumba Mbadiwe St, Victoria Island',ar:'Victoria Island',d:'Nigerian and international dishes. A long-time favourite for brunch.'},
+ {id:'p25',c:'food',n:'Kapadoccia',a:'16 Idowu Taylor St, Victoria Island',ar:'Victoria Island',d:'Turkish and Mediterranean food in a stylish dining room.'},
+ {id:'p26',c:'food',n:'Talindo Steak House',a:'19B Idejo St, off Adeola Odeku St, Victoria Island',ar:'Victoria Island',d:'Steakhouse for a big night-out dinner.'},
+ {id:'p27',c:'food',n:'The House',a:'4 A.J. Marinho Dr, Victoria Island',ar:'Victoria Island',d:'Brunch by day, drinks until late.'},
+ {id:'p28',c:'food',n:'Ìtàn Test Kitchen',a:'Moor Rd, Ikoyi',ar:'Ikoyi',d:'Fine dining with a set menu. One of the hardest tables in Lagos, so book well ahead.'},
+ {id:'p29',c:'food',n:'Jay’s Diner',a:'Falomo Shopping Centre, off Falomo Roundabout, Ikoyi',ar:'Ikoyi',d:'American-style diner, handy for late-night food after a show.'},
+ {id:'p30',c:'food',n:'Danfo Bistros & Dives',a:'2 Alexander Ave, Ikoyi',ar:'Ikoyi',d:'Relaxed bistro and bar near the Lekki–Ikoyi bridge.'},
+ {id:'p31',c:'food',n:'See Lagos',a:'36b Wole Ariyo St, Lekki Phase 1',ar:'Lekki',d:'Easy spot for lunch or a coffee meeting.'},
+ {id:'p32',c:'food',n:'Amala Shitta',a:'26 Rabiatu Thomson Cres, Shitta, Surulere',ar:'Surulere',d:'Legendary buka: soft amala with ewedu, gbegiri, stew and assorted meat.'},
+ {id:'p33',c:'food',n:'Yakoyo',a:'107 Ogunlana Dr, Surulere',ar:'Surulere',d:'Local favourite for amala and egusi soup. There is a second branch on Bank Olemoh St.'},
+ {id:'p34',c:'food',n:'White House',a:'9 Chapel St, Sabo, Yaba',ar:'Yaba',d:'Busy Yaba buka with big portions and soft goat meat.'},
+ {id:'p7',c:'bars',n:'New Afrika Shrine',a:'1 NERDC Rd, Agidingbi, Ikeja',ar:'Ikeja',img:'shrine',d:'Fela\'s legendary music venue. Afrobeat live shows run late on weekends.'},
+ {id:'p8',c:'bars',n:'Sky Restaurant & Lounge',a:'Eko Hotel & Suites, Adetokunbo Ademola St, Victoria Island',ar:'Victoria Island',img:'eko-hotel',cap:'Photo shows Eko Hotel. Sky is on the top floor.',d:'Cocktails with a view over the Atlantic and Victoria Island.'},
+ {id:'p9',c:'bars',n:'Quilox',a:'873 Ozumba Mbadiwe Ave, Victoria Island',ar:'Victoria Island',d:'One of the best-known clubs in Lagos. Gets very busy after midnight in December.'},
+ {id:'p10',c:'bars',n:'Hard Rock Cafe Lagos',a:'Landmark Beach, Water Corporation Rd, Oniru',ar:'Oniru',img:'landmark',cap:'Photo shows Landmark Beach, where the cafe sits.',d:'Bar and grill on the beach, with live music some nights.'},
+ {id:'p35',c:'bars',n:'Vaniti Lagos',a:'17 Adeola Odeku St, Victoria Island',ar:'Victoria Island',d:'Upscale nightclub with VIP tables and big-name DJs.'},
+ {id:'p36',c:'bars',n:'Sirocco Bar & Lounge',a:'234B Adeola Odeku St, Victoria Island',ar:'Victoria Island',d:'Rooftop lounge on top of the old Escape Club building.'},
+ {id:'p37',c:'bars',n:'W Bar Lounge',a:'Five Cowries Terminal, LASWA Yard, Falomo, Ikoyi',ar:'Ikoyi',img:'cowries',cap:'Photo shows Five Cowries Terminal, where the bar is.',d:'Waterside bar at the ferry terminal. Opens daily from 6 pm until late.'},
+ {id:'p38',c:'bars',n:'Club 57',a:'Awolowo Rd, Ikoyi',ar:'Ikoyi',d:'Lounge and club on Awolowo Road, Ikoyi’s main street.'},
+ {id:'p39',c:'bars',n:'The Wheatbaker bar',a:'The Wheatbaker hotel, 4 Onitolo (Lugard) Rd, Ikoyi',ar:'Ikoyi',d:'Quiet, upscale cocktail bar with live jazz some nights.'},
+ {id:'p40',c:'bars',n:'Bay Lounge',a:'Admiralty Rd, Lekki Phase 1',ar:'Lekki',d:'Lagoon-view lounge with DJs every night and live bands at weekends.'},
+ {id:'p41',c:'bars',n:'Rumors Rooftop',a:'Radisson Hotel, 38/40 Isaac John St, GRA Ikeja',ar:'Ikeja',d:'Rooftop lounge with DJ sets and cocktails, close to the airport.'},
+ {id:'p42',c:'bars',n:'Crobar',a:'33 Akerele Rd, Surulere',ar:'Surulere',d:'Rooftop bar reached by three flights of stairs. A Mainland option away from VI traffic.'},
+ {id:'p11',c:'cinema',n:'Silverbird Cinemas',a:'Silverbird Galleria, 133 Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',img:'silverbird-cinema',d:'A long-standing multiplex. Good for Nollywood Christmas releases.'},
+ {id:'p12',c:'cinema',n:'Genesis Cinemas, The Palms',a:'The Palms Mall, 1 Bisola Durosinmi-Etti Dr, Lekki Phase 1',ar:'Lekki',img:'palms',cap:'Photo shows The Palms mall. The cinema is inside.',d:'Cinema inside the mall, with food and shops for before or after.'},
+ {id:'p13',c:'cinema',n:'EbonyLife Cinemas',a:'EbonyLife Place, Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',d:'Boutique cinema inside the EbonyLife leisure complex, with a restaurant and lounge.'},
+ {id:'p14',c:'beach',n:'Landmark Beach',a:'Water Corporation Rd, Oniru, Victoria Island',ar:'Oniru',img:'landmark',d:'A clean, managed beach with loungers, food and bars. You pay at the gate.'},
+ {id:'p15',c:'beach',n:'Tarkwa Bay',a:'Boats leave from Five Cowries Terminal, Falomo, Ikoyi',ar:'Ikoyi',img:'tarkwa',d:'A sheltered beach reached by boat. The water is calmer here than at most Lagos beaches.'},
+ {id:'p16',c:'beach',n:'Elegushi Royal Beach',a:'Elegushi Beach Rd, Ikate, Lekki Phase 1',ar:'Lekki',img:'elegushi',d:'A lively beach with music, horse rides and suya. Busiest on Sunday evenings.'},
+ {id:'p17',c:'sights',n:'Nike Art Gallery',a:'2 Elegushi Beach Rd, Lekki Phase 1',ar:'Lekki',img:'nike',d:'Five floors of Nigerian art, with adire fabric and crafts to buy.'},
+ {id:'p18',c:'sights',n:'Lekki Conservation Centre',a:'Km 19 Lekki–Epe Expressway, Lekki',ar:'Lekki',img:'lcc',d:'Nature reserve with one of Africa\'s longest canopy walkways. Go early, before the heat.'},
+ {id:'p19',c:'sights',n:'Freedom Park',a:'1 Hospital Rd, Lagos Island',ar:'Lagos Island',img:'freedom',d:'A colonial-era prison turned into a park, with live music, food stalls and art.'},
+ {id:'p20',c:'sights',n:'Lekki–Ikoyi Link Bridge',a:'Admiralty Way, Lekki Phase 1 to Alexander Ave, Ikoyi',ar:'Lekki',img:'bridge',d:'Lagos\'s best-known landmark. Walk it at sunset when it lights up.'},
+ {id:'p21',c:'sights',n:'National Theatre (Wole Soyinka Centre)',a:'Iganmu, Surulere',ar:'Surulere',img:'theatre',d:'Iconic 1970s building shaped like a general\'s cap, now restored.'},
+ {id:'p22',c:'shop',n:'The Palms Mall',a:'1 Bisola Durosinmi-Etti Dr, Lekki Phase 1',ar:'Lekki',img:'palms',d:'Big mall with Shoprite, fashion, food court and a cinema.'},
+ {id:'p23',c:'shop',n:'Silverbird Galleria',a:'133 Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',img:'silverbird',d:'Shops, restaurants and a cinema in one building in central VI.'}
+];
+E.forEach(x=>x.c='events');
+const ALL=[...E,...L];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved=[];try{saved=JSON.parse(localStorage.getItem('ddl-saved')||'[]')}catch(e){}
+const persist=()=>{try{localStorage.setItem('ddl-saved',JSON.stringify(saved))}catch(e){}};
+let cat='all';
+const today=new Date();today.setHours(0,0,0,0);
+const D=s=>new Date(s+'T00:00:00');
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt=d=>W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()];
+function when(x){const s=D(x.s),e=x.e?D(x.e):s;let t=x.e?fmt(s)+' to '+fmt(e):fmt(s);const n=Math.round((s-today)/864e5);
+ if(e<today)t+=' · ended';else if(s<=today)t+=' · on now';else t+=' · in '+n+(n===1?' day':' days');return t}
+const pin='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>';
+const catName=c=>CATS.find(k=>k[0]===c)[1];
+function card(x){
+ const ev=x.c==='events',p=x.img&&P[x.img],on=saved.includes(x.id);
+ const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((x.v?x.v+', ':x.n+', ')+x.a+', Lagos');
+ const ini=x.n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+ const ph=p?'<img src="img/'+x.img+'.jpg" alt="'+esc(x.cap||'Photo of '+(x.v||x.n))+'" loading="lazy">':'<div class="noph"><div><b>'+esc(ini)+'</b><small>No free photo yet.<br>Tap Directions to see photos on Google Maps.</small></div></div>';
+ const ds=ev?D(x.s):null;
+ const past=ev&&D(x.e||x.s)<today;
+ return '<article class="card'+(past?' past':'')+'"><div class="ph">'+ph+(ev?'<div class="date"><b>'+ds.getDate()+'</b>'+M[ds.getMonth()]+'</div>':'')+'<span class="tag">'+esc(catName(x.c))+'</span></div>'+
+ '<div class="body"><h3>'+esc(x.n)+'</h3>'+(ev?'<div class="when">'+esc(when(x))+'</div>':'')+
+ '<div class="addr">'+pin+'<span>'+(x.v&&x.v!==x.a?'<b>'+esc(x.v)+'</b>, ':'')+esc(x.a)+'</span></div>'+
+ '<p class="note">'+esc(x.d)+'</p>'+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':'')+
+ '<div class="acts"><a class="btn go" href="'+map+'" target="_blank" rel="noopener">'+pin+'Directions</a><button class="btn sv" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(x.n)+'">'+(on?'♥ Saved':'♡ Save')+'</button></div></div></article>'}
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),ar=$('#area').value;
+ const ok=x=>(!ar||x.ar===ar)&&(!q||[x.n,x.a,x.v,x.d,x.ar].join(' ').toLowerCase().includes(q));
+ let h='';
+ const sec=(t,s,list)=>{h+='<section><h2>'+t+'</h2><p class="sub">'+s+'</p>'+(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'<div class="empty">Nothing matches. Try another area or clear the search.</div>')+'</section>'};
+ const evs=E.filter(ok).sort((a,b)=>a.s.localeCompare(b.s));
+ if(cat==='saved'){const l=ALL.filter(x=>saved.includes(x.id)&&ok(x));sec('Your saved list',l.length?'Kept on this device only.':'Tap ♡ Save on any card to build your plan.',l)}
+ else if(cat==='all'){sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
+  CATS.slice(2,8).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
+ else if(cat==='events')sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
+ else{const t=catName(cat);sec(t,SUB[cat]||'',L.filter(x=>x.c===cat&&ok(x)))}
+ $('#out').innerHTML=h.replace(/<p class="sub"><\/p>/g,'');
+ $('#nSv').textContent=saved.length;
+ document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+}
+$('#stops').innerHTML=CATS.map(([k,t])=>'<button class="stop" data-c="'+k+'">'+t+'</button>').join('');
+[...new Set(ALL.map(x=>x.ar))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;$('#area').append(o)});
+$('#nEv').textContent=E.length;$('#nPl').textContent=L.length;
+$('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;cat=b.dataset.c;history.replaceState(null,'','#'+cat);render();$('#out').scrollIntoView({block:'start'})});
+$('#out').addEventListener('click',e=>{const b=e.target.closest('.sv');if(!b)return;const id=b.dataset.id;saved=saved.includes(id)?saved.filter(s=>s!==id):[...saved,id];persist();render()});
+$('#q').addEventListener('input',render);$('#area').addEventListener('change',render);
+const fromHash=()=>{const h=location.hash.slice(1);if(CATS.some(k=>k[0]===h))cat=h;render()};
+addEventListener('hashchange',fromHash);fromHash();
+
+/* scene */
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#3a1f5c"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2350"/><stop offset="1" stop-color="#0a0e24"/></linearGradient></defs><rect width="1200" height="250" fill="url(#sky)"/>';
+for(let i=0;i<70;i++)g+='<circle cx="'+(r()*1200).toFixed(0)+'" cy="'+(r()*110).toFixed(0)+'" r="'+(r()*1.4+.4).toFixed(1)+'" fill="#fff" opacity="'+(r()*.6+.3).toFixed(2)+'"/>';
+const fw=[[180,60,'#ffc400',0],[560,45,'#ff5a6e',1.1],[930,70,'#3ccf8e',2.1],[1080,40,'#ffc400',.6]];
+fw.forEach(([x,y,c,dl])=>{let rays='';for(let k=0;k<14;k++){const a=k/14*Math.PI*2;rays+='<line x1="'+(x+Math.cos(a)*6)+'" y1="'+(y+Math.sin(a)*6)+'" x2="'+(x+Math.cos(a)*30)+'" y2="'+(y+Math.sin(a)*30)+'" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>'}g+='<g class="fw" style="transform-origin:'+x+'px '+y+'px;animation-delay:'+dl+'s">'+rays+'</g>'});
+let x=0;g+='<g fill="#1a1e44">';while(x<1200){const w=20+r()*40,h=40+r()*90;g+='<rect x="'+x.toFixed(0)+'" y="'+(185-h).toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+h.toFixed(0)+'"/>';x+=w+2}g+='</g>';
+x=10;g+='<g fill="#ffd54a" opacity=".55">';for(let i=0;i<160;i++){g+='<rect x="'+(r()*1200).toFixed(0)+'" y="'+(100+r()*80).toFixed(0)+'" width="3" height="4"/>'}g+='</g>';
+g+='<rect y="180" width="1200" height="70" fill="url(#sea)"/>';
+g+='<g stroke="#e9e4ff" stroke-width="1.4" opacity=".9">';for(let k=0;k<9;k++){g+='<line x1="700" y1="92" x2="'+(580+k*13)+'" y2="182"/><line x1="700" y1="92" x2="'+(712+k*13)+'" y2="182"/>'}g+='</g>';
+g+='<path d="M694 182 L698 88 L702 88 L706 182Z" fill="#f4f1e8"/><rect x="0" y="182" width="1200" height="7" fill="#f4f1e8"/><rect x="0" y="189" width="1200" height="3" fill="#ffc400" opacity=".7"/>';
+for(let k=0;k<30;k++)g+='<rect x="'+(r()*1200).toFixed(0)+'" y="'+(196+r()*50).toFixed(0)+'" width="'+(10+r()*30).toFixed(0)+'" height="2" fill="#ffd54a" opacity=".25"/>';
+g+='<g class="bus"><g transform="translate(0,141)"><rect x="0" y="4" width="150" height="30" rx="7" fill="#ffc400"/><rect x="0" y="22" width="150" height="5" fill="#141414"/><rect x="0" y="12" width="150" height="2" fill="#141414"/>';
+for(let k=0;k<5;k++)g+='<rect x="'+(12+k*24)+'" y="7" width="18" height="4" rx="1" fill="#2b3a55"/>';
+g+='<rect x="128" y="7" width="18" height="12" rx="2" fill="#2b3a55"/><circle cx="30" cy="34" r="7" fill="#141414"/><circle cx="118" cy="34" r="7" fill="#141414"/><circle cx="30" cy="34" r="3" fill="#888"/><circle cx="118" cy="34" r="3" fill="#888"/><circle cx="148" cy="27" r="3" fill="#fff6c0"/></g></g>';
+$('#scene').innerHTML=g;
+}
+</script>
+
+</body>
+</html>
