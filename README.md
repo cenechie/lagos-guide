@@ -2,7 +2,12 @@
 
 A one-page guide for visitors to Lagos over the December season. It covers concerts and festivals, restaurants, bars and nightlife, cinemas, beaches, sights and shopping. Every place has its address, a photo where a free one exists, and a Directions button that opens Google Maps.
 
-Live site: https://detty-december.up.railway.app
+Live site (either link works):
+
+- GitHub Pages: https://cenechie.github.io/Detty-December/
+- Railway: https://detty-december.up.railway.app
+
+The Railway site mirrors the GitHub Pages site, so a change pushed to this repo shows on both links within a few minutes.
 
 ## What it does
 
