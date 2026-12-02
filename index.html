@@ -203,7 +203,7 @@ const L=[
  {id:'p55',c:'bars',n:'Mr Panther',a:'1390 Tiamiyu Savage St, Victoria Island',ar:'Victoria Island',d:'Fine dining that turns into a party later in the night.'},
  {id:'p56',c:'bars',n:'Alba Lounge',a:'1 Anifowoshe St, Victoria Island',ar:'Victoria Island',d:'Victoria Island lounge for drinks and DJ nights.'},
  {id:'p57',c:'bars',n:'Boho Lagos',a:'14B Akin Adesola St, Victoria Island',ar:'Victoria Island',img:'boho',cap:'Photo shows the bar and DJ booth inside Boho.',d:'Restaurant and lounge on Akin Adesola St.'},
- {id:'p58',c:'bars',n:'Sailors Lounge',a:'Plot 1, Block 12, Admiralty Rd, Lekki Phase 1',ar:'Lekki',d:'Waterfront lounge with live DJ nights.'},
+ {id:'p58',c:'bars',n:'Sailors Lounge',a:'Plot 1, Block 12, Admiralty Rd, Lekki Phase 1',ar:'Lekki',img:'sailors',cap:'Sailors Lounge sign lit up at night',by:'@seeelagos on Instagram',d:'Waterfront lounge with live DJ nights.'},
  {id:'p59',c:'bars',n:'Voyage Lagos',a:'15 Isaac John St, GRA Ikeja',ar:'Ikeja',d:'Mainland nightclub with a dance floor, DJs and VIP tables.'},
  {id:'p60',c:'bars',n:'G51 Nightclub',a:'51 Akerele St, Surulere',ar:'Surulere',d:'Surulere nightclub, a short walk from Crobar.'},
  {id:'p11',c:'cinema',n:'Silverbird Cinemas',a:'Silverbird Galleria, 133 Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',img:'silverbird-cinema',d:'A long-standing multiplex. Good for Nollywood Christmas releases.'},
@@ -246,7 +246,7 @@ function card(x){
  return '<article class="card'+(past?' past':'')+'"><div class="ph">'+ph+(ev?'<div class="date"><b>'+ds.getDate()+'</b>'+M[ds.getMonth()]+'</div>':'')+'<span class="tag">'+esc(catName(x.c))+'</span></div>'+
  '<div class="body"><h3>'+esc(x.n)+'</h3>'+(ev?'<div class="when">'+esc(when(x))+'</div>':'')+
  '<div class="addr">'+pin+'<span>'+(x.v&&x.v!==x.a?'<b>'+esc(x.v)+'</b>, ':'')+esc(x.a)+'</span></div>'+
- '<p class="note">'+esc(x.d)+'</p>'+(x.ig?'<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(x.ig)+'/" target="_blank" rel="noopener">@'+esc(x.ig)+' on Instagram</a>':'')+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':'')+
+ '<p class="note">'+esc(x.d)+'</p>'+(x.ig?'<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(x.ig)+'/" target="_blank" rel="noopener">@'+esc(x.ig)+' on Instagram</a>':'')+(p?'<p class="cred">'+(x.cap?esc(x.cap)+' ':'')+'Photo: '+esc(p[0])+', '+esc(p[1])+', Wikimedia Commons</p>':(x.by?'<p class="cred">Photo: '+esc(x.by)+'</p>':''))+
  '<div class="acts"><a class="btn go" href="'+map+'" target="_blank" rel="noopener">'+pin+'Directions</a><button class="btn sv" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(x.n)+'">'+(on?'♥ Saved':'♡ Save')+'</button></div></div></article>'}
 function render(){
  const q=$('#q').value.trim().toLowerCase(),ar=$('#area').value;

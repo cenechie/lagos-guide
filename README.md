@@ -31,7 +31,7 @@ It is a single static page with no build step and no dependencies.
 All events and places are in two arrays near the top of the `<script>` in `index.html`:
 
 - `E` holds events: `n` name, `s` start date, `e` end date (optional), `v` venue, `a` address, `ar` area, `img` photo key, `d` description.
-- `L` holds places: `c` category (`food`, `cafe`, `bars`, `cinema`, `beach`, `sights`, `shop`), `n`, `a`, `ar`, `img`, `cap` (photo caption, optional), `ig` (Instagram handle without the @, optional), `d`.
+- `L` holds places: `c` category (`food`, `cafe`, `bars`, `cinema`, `beach`, `sights`, `shop`), `n`, `a`, `ar`, `img`, `cap` (photo caption, optional), `by` (photo credit for a non-Commons photo, optional), `ig` (Instagram handle without the @, optional), `d`.
 
 To add a photo, put a JPEG in `img/`, use its file name (without `.jpg`) as the `img` key, and add the photographer and licence to the `P` object so the credit shows on the card. Leave `img` out and the card shows a placeholder instead.
 
@@ -68,4 +68,4 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 
 The photos were resized to 720px for this site. The resized copies are shared under the same licences as the originals.
 
-`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas) and `boho.jpg` (Boho Lagos) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
+`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas), `boho.jpg` (Boho Lagos) and `sailors.jpg` (Sailors Lounge, photo by @seeelagos on Instagram, credited on its card) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
