@@ -1,0 +1,15 @@
+{
+  "name": "Lagos Guide",
+  "short_name": "Lagos Guide",
+  "description": "Events, restaurants, bars, cinemas and beaches in Lagos this December.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc400",
+  "theme_color": "#ffc400",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
