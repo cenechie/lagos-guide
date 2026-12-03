@@ -278,6 +278,7 @@ const L=[
  {id:'p23',c:'shop',n:'Silverbird Galleria',a:'133 Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',img:'silverbird',d:'Shops, restaurants and a cinema in one building in central VI.'}
 ];
 E.forEach(x=>x.c='events');
+L.sort((a,b)=>a.n.localeCompare(b.n,'en',{sensitivity:'base',numeric:true}));
 const ALL=[...E,...L];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
