@@ -67,4 +67,4 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 
 The photos were resized to 720px for this site. The resized copies are shared under the same licences as the originals.
 
-`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas), `boho.jpg` (Boho Lagos), `sailors-deck.jpg` (Sailors Lounge), `filmhouse.jpg` (the Filmhouse Cinemas logo) `lalas.jpg` (the Lala’s Bistro logo) and `brunch-bar.jpg` (The Brunch Bar) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
+`w-bar.jpg` (W Bar Lounge), `vaniti.jpg` (Vaniti Lagos), `shiro.jpg` (Shiro Lagos), `ebonylife.jpg` (EbonyLife Cinemas), `boho.jpg` (Boho Lagos), `sailors-deck.jpg` (Sailors Lounge), `filmhouse.jpg` (the Filmhouse Cinemas logo) `lalas.jpg` (the Lala’s Bistro logo), `brunch-bar.jpg` (The Brunch Bar) and `dulce.jpg` (Dulce) were supplied by the site owner and are not from Wikimedia Commons, so the Commons licences above do not cover them.
