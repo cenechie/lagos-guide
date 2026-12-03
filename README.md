@@ -53,7 +53,6 @@ All photos are from [Wikimedia Commons](https://commons.wikimedia.org) and are u
 | federal.jpg | Godmyhelper | CC BY-SA 4.0 |
 | freedom.jpg | ReoMartins | CC BY-SA 4.0 |
 | ilubirin.jpg | Oludeleadewalephotography | CC BY-SA 4.0 |
-| landmark.jpg | Kwadoskii | CC BY-SA 4.0 |
 | lcc.jpg | Ashinze | CC BY-SA 4.0 |
 | nike.jpg | Jeremy Weate | CC BY 2.0 |
 | palms.jpg | Tbite | CC BY-SA 3.0 |
