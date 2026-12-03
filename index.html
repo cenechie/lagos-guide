@@ -48,6 +48,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tools input,.tools select{font:16px Archivo,sans-serif;height:44px;border-radius:10px;border:2px solid #444;background:#222;color:#fff;padding:0 12px}
 .tools input{flex:1 1 220px}
 main{padding-block:28px 40px}
+@media(max-width:700px){.board{padding-block:8px}.stops{position:relative;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 28px 2px 2px;margin:-2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.stops::-webkit-scrollbar{display:none}.stop{flex:none;scroll-snap-align:start;font-size:14px;padding:8px 13px;min-height:40px}.tools{flex-wrap:nowrap;margin-top:8px}.tools input{flex:1 1 auto;min-width:0}.tools select{flex:0 0 auto;max-width:42%}}
 h2{font:400 clamp(24px,3vw,32px)/1.1 "Archivo Black",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
 .sub{color:var(--mute);margin:0 0 18px}
 section+section{margin-top:40px}
@@ -408,7 +409,7 @@ function render(){
  else{const t=catName(cat);sec(t,SUB[cat]||'',L.filter(x=>x.c===cat&&ok(x)))}
  $('#out').innerHTML=h.replace(/<p class="sub"><\/p>/g,'');
  $('#nSv').textContent=saved.length;
- document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+ document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));{const s=$('#stops'),a=s.querySelector('.stop[aria-pressed=true]');if(a&&s.scrollWidth>s.clientWidth)s.scrollLeft=Math.max(0,a.offsetLeft-24)}
 }
 $('#stops').innerHTML=CATS.map(([k,t])=>'<button class="stop" data-c="'+k+'">'+t+'</button>').join('');
 [...new Set(ALL.map(x=>x.ar))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;$('#area').append(o)});
