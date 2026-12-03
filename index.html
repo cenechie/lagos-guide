@@ -124,8 +124,8 @@ footer{padding-block:20px;color:var(--mute);font-size:13px}
 {
 const C='CC BY-SA 4.0';
 const P={silverbird:['Omoeko Media',C],'silverbird-cinema':['Yufifalato722',C],'eko-hotel':['Yemi festus',C],'eko-convention':['Gbagadastudios',C],landmark:['Kwadoskii',C],tarkwa:['Liesel81',C],elegushi:['S.aderogba',C],suya:['T. Obi','CC BY 2.0'],nike:['Jeremy Weate','CC BY 2.0'],lcc:['Ashinze',C],freedom:['ReoMartins',C],theatre:['Imaginepascal',C],bridge:['Olasunkanmiariyo',C],tbs:['Isaacayodele32',C],shrine:['Comradeayobami',C],terra:['Anjie o',C],palms:['Tbite','CC BY-SA 3.0'],federal:['Godmyhelper',C],badagry:['Linason Blessing',C],ilubirin:['Oludeleadewalephotography',C],cowries:['Omoeko Media',C]};
-const SUB={cafe:'Brunch, coffee, matcha and bubble tea. Addresses from @seeelagos on Instagram.',bars:'Clubs get going after midnight and stay busy until dawn in December. Many have dress codes and VIP table minimums.',food:'From fine dining to bukas, the local canteens where a full Nigerian meal costs about ₦3,000 to ₦5,000.'};
-const CATS=[['all','All'],['events','Events'],['food','Restaurants'],['cafe','Cafés'],['bars','Bars & nightlife'],['cinema','Cinemas'],['beach','Beaches'],['sights','Sights & culture'],['shop','Shopping'],['saved','Saved']];
+const SUB={kids:'Play centres, theme parks and water parks for children. Check opening days and ages before you go.',beach:'Public beaches plus resorts and beach houses. Island spots are boat only, so book the boat with the resort.',cafe:'Brunch, coffee, matcha and bubble tea.',bars:'Clubs get going after midnight and stay busy until dawn in December. Many have dress codes and VIP table minimums.',food:'From fine dining to bukas, the local canteens where a full Nigerian meal costs about ₦3,000 to ₦5,000.'};
+const CATS=[['all','All'],['events','Events'],['food','Restaurants'],['cafe','Cafés'],['bars','Bars & nightlife'],['cinema','Cinemas'],['beach','Beaches & resorts'],['kids','Kids & family'],['sights','Sights & culture'],['shop','Shopping'],['saved','Saved']];
 const DDV='Detty December Village, Ilubirin, Lagos Island';
 const E=[
  {id:'e1',n:'Oriade: The Residency, Davido',s:'2026-12-17',e:'2026-12-19',v:'Wole Soyinka Centre (National Theatre)',a:'Iganmu, Surulere',ar:'Surulere',img:'theatre',d:'Three nights of Davido at the newly restored National Theatre.'},
@@ -223,8 +223,20 @@ const L=[
  {id:'p16',c:'beach',n:'Elegushi Royal Beach',a:'Elegushi Beach Rd, Ikate, Lekki Phase 1',ar:'Lekki',img:'elegushi',d:'A lively beach with music, horse rides and suya. Busiest on Sunday evenings.'},
  {id:'p70',c:'beach',n:'La Campagne Tropicana Beach Resort',a:'Ikegun, Ibeju-Lekki, off Lekki–Epe Expressway',ar:'Ibeju-Lekki',d:'African-themed beach resort with huts by the sea, boat cruises and day passes. It is a long drive from Victoria Island, so leave early.'},
  {id:'p71',c:'beach',n:'Jara Beach Resort',a:'Museyo Beach, off Lotu St, Eleko, Ibeju-Lekki',ar:'Ibeju-Lekki',d:'Small all-inclusive beach resort with just 12 suites, near the Lekki Free Trade Zone. Book well ahead for December.'},
- {id:'p72',c:'beach',n:'Lighthouse Beach Resort',a:'Ilashe Island (boat only)',ar:'Ilashe',d:'Beach resort on Ilashe island, 20 to 30 minutes by boat from Victoria Island or Lekki. Book your boat with the resort before you go.'},
+ {id:'p72',c:'beach',n:'Lighthouse Beach',a:'Beside Tarkwa Bay (boat only)',ar:'Tarkwa Bay',d:'Boutique beach house next to Tarkwa Bay, reached by boat from Victoria Island, Ikoyi or Lekki. Some reports mention a second site on Ilashe, so confirm which one you are booking.'},
  {id:'p73',c:'beach',n:'Inagbe Grand Resort',a:'Inagbe Island (boat only)',ar:'Inagbe',d:'Island beach resort reached by boat across the lagoon. Arrange the boat transfer with the resort in advance.'},
+ {id:'p75',c:'beach',n:'Atican Beach Resort',a:'Off Abraham Adesanya Rd, Lekki–Ajah',ar:'Lekki',d:'Beach resort you can reach by road, so no boat is needed. Good for day trips.'},
+ {id:'p76',c:'beach',n:'Sencillo Beach House',a:'Ilashe Island (boat only)',ar:'Ilashe',d:'Private beach house on Ilashe with free boat transfers for guests. Book the whole house for a group.'},
+ {id:'p77',c:'beach',n:'Jaybee Beach Camp',a:'Tarkwa Bay Beach, Tarkwa Island (boat only)',ar:'Tarkwa Bay',d:'Simple beach camp at Tarkwa Bay, reached by boat. A cheaper island day out than the private beach houses.'},
+ {id:'k1',c:'kids',n:'Upbeat Recreation Centre',a:'11 Admiralty Rd, off Admiralty Way, Lekki Phase 1',ar:'Lekki',d:'Trampoline park with a foam pit, wall climbing, dodgeball and soft play. Best for ages 5 and up.'},
+ {id:'k2',c:'kids',n:'Rufus & Bee',a:'Twin Waters, off Remi Olowude St (2nd roundabout), Lekki',ar:'Oniru',d:'Arcade games, bowling and a family restaurant. Best for older children and teens.'},
+ {id:'k3',c:'kids',n:'Hakuna Matata Theme Park',a:'Eko Atlantic City, off Ahmadu Bello Way, Victoria Island',ar:'Victoria Island',d:'Inflatable theme park with wet and dry zones and a carousel. About ₦35,000 per person on weekdays and ₦40,000 at weekends.'},
+ {id:'k4',c:'kids',n:'Dreamworld Africana',a:'Lekki–Ajah Expressway, Lekki',ar:'Lekki',d:'Classic amusement park with mechanical rides and an arcade, for a range of ages.'},
+ {id:'k5',c:'kids',n:'Giwa Gardens Water Park',a:'Monastery Rd, Sangotedo, Lekki–Ajah',ar:'Lekki',d:'Large water park over 20 acres, good for a full day out.'},
+ {id:'k6',c:'kids',n:'Funtopia Water Park',a:'Km 35, Lekki–Epe Expressway, Ibeju-Lekki',ar:'Ibeju-Lekki',d:'Water park with three pools, slides and a kids’ play zone. Cheaper tickets for under-12s; infants go free.'},
+ {id:'k7',c:'kids',n:'Omu Resort',a:'1 Omu Resort Dr, Bogije, Ibeju-Lekki (after Awoyaya and Lakowe)',ar:'Ibeju-Lekki',d:'Zoo, water park and adventure activities in one place. Plan a whole day, it is a long drive.'},
+ {id:'k8',c:'kids',n:'Apapa Amusement Park',a:'34 Randle Rd, Apapa',ar:'Apapa',d:'Pay-per-ride park with a Ferris wheel, carousel and other kiddie rides.'},
+ {id:'k9',c:'kids',n:'Ndubuisi Kanu Park',a:'Obafemi Awolowo Way, Alausa, Ikeja',ar:'Ikeja',d:'Public park with swings, slides and space to run around. A free Mainland option.'},
  {id:'p17',c:'sights',n:'Nike Art Gallery',a:'2 Elegushi Beach Rd, Lekki Phase 1',ar:'Lekki',img:'nike',d:'Five floors of Nigerian art, with adire fabric and crafts to buy.'},
  {id:'p18',c:'sights',n:'Lekki Conservation Centre',a:'Km 19 Lekki–Epe Expressway, Lekki',ar:'Lekki',img:'lcc',d:'Nature reserve with one of Africa\'s longest canopy walkways. Go early, before the heat.'},
  {id:'p19',c:'sights',n:'Freedom Park',a:'1 Hospital Rd, Lagos Island',ar:'Lagos Island',img:'freedom',d:'A colonial-era prison turned into a park, with live music, food stalls and art.'},
@@ -273,11 +285,11 @@ function render(){
  if(words.length&&cat!=='saved'){const n=evs.length+L.filter(ok).length;
   h+='<p class="sub" role="status">'+(n?n+(n===1?' match':' matches')+' for “'+esc(q.trim())+'” across all categories.':'')+'</p>';
   if(evs.length)sec('Events','',evs);
-  CATS.slice(2,9).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,'',l)});
+  CATS.slice(2,-1).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,'',l)});
   if(!n)sec('No matches','',[])}
  else if(cat==='saved'){const l=ALL.filter(x=>saved.includes(x.id)&&ok(x));sec('Your saved list',l.length?'Kept on this device only.':'Tap ♡ Save on any card to build your plan.',l)}
  else if(cat==='all'){sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
-  CATS.slice(2,9).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
+  CATS.slice(2,-1).forEach(([k,t])=>{const l=L.filter(x=>x.c===k&&ok(x));if(l.length)sec(t,SUB[k]||'',l)})}
  else if(cat==='events')sec('Happening this December','Concerts and festivals in date order. Check tickets with the organiser.',evs);
  else{const t=catName(cat);sec(t,SUB[cat]||'',L.filter(x=>x.c===cat&&ok(x)))}
  $('#out').innerHTML=h.replace(/<p class="sub"><\/p>/g,'');

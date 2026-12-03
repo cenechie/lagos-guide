@@ -12,7 +12,7 @@ The Railway site mirrors the GitHub Pages site, so a change pushed to this repo 
 ## What it does
 
 - **Event cards** with date badges, the full date range and a countdown ("in 16 days", "on now", "ended").
-- **Categories:** Events, Restaurants, Cafés, Bars & nightlife, Cinemas, Beaches, Sights & culture, Shopping.
+- **Categories:** Events, Restaurants, Cafés, Bars & nightlife, Cinemas, Beaches & resorts, Kids & family, Sights & culture, Shopping.
 - **Search** by name, artist or street, and an **area filter** (Victoria Island, Ikoyi, Lekki, Ikeja and others).
 - **Saved list.** Visitors tap ♡ Save to build a plan. It is stored in their browser only (localStorage).
 - **Shareable category links**, for example `#events`, `#food` or `#bars`.
@@ -31,7 +31,7 @@ It is a single static page with no build step and no dependencies.
 All events and places are in two arrays near the top of the `<script>` in `index.html`:
 
 - `E` holds events: `n` name, `s` start date, `e` end date (optional), `v` venue, `a` address, `ar` area, `img` photo key, `d` description.
-- `L` holds places: `c` category (`food`, `cafe`, `bars`, `cinema`, `beach`, `sights`, `shop`), `n`, `a`, `ar`, `img`, `cap` (photo caption, optional), `by` (photo credit for a non-Commons photo, optional), `ig` (Instagram handle without the @, optional), `d`.
+- `L` holds places: `c` category (`food`, `cafe`, `bars`, `cinema`, `beach`, `kids`, `sights`, `shop`), `n`, `a`, `ar`, `img`, `cap` (photo caption, optional), `by` (photo credit for a non-Commons photo, optional), `ig` (Instagram handle without the @, optional), `d`.
 
 To add a photo, put a JPEG in `img/`, use its file name (without `.jpg`) as the `img` key, and add the photographer and licence to the `P` object so the credit shows on the card. Leave `img` out and the card shows a placeholder instead.
 
